@@ -6,10 +6,10 @@ import { CssBaseline, GlobalStyles, ThemeProvider } from "@mui/material";
 import { StyledEngineProvider } from "@mui/material/styles";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import App from "./App";
 import "./index.css";
-import { store } from "./app/store";
 import { theme } from "./theme/theme";
+import App from "./App";
+import { store } from "./app/store";
 
 function Providers({ children }: { children: ReactNode }) {
   return (
