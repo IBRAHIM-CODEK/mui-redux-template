@@ -1,17 +1,11 @@
-# React + MUI + Redux Template
-
-A modern, scalable React starter template built with TypeScript, Material UI (MUI), Tailwind CSS v4, Redux Toolkit, React Router, Formik, and Yup. It uses a **feature-based folder structure** designed to keep your code organized as your project grows.
-
----
-
 ## 📦 What's Inside This Template?
 
-- **React 19 + TypeScript** – Fast, type-safe UI development.
+- **React 19 + TypeScript** – Fast, type-safe client-side UI development.
 - **Vite / Vite+** – Lightning-fast dev server, bundler, and tooling.
 - **Material UI (MUI)** – Ready-to-use, accessible UI components.
 - **Tailwind CSS v4** – Utility-first CSS for quick layout and spacing adjustments.
-- **Redux Toolkit & RTK Query** – Global state management and automatic API caching/fetching.
-- **React Router** – Client-side page routing.
+- **Redux Toolkit & RTK Query** – Client-side global state and automatic API caching/fetching.
+- **React Router** – Client-side page routing (`BrowserRouter`).
 - **Formik & Yup** – Clean form state management paired with declarative validation schemas.
 
 ---
@@ -62,7 +56,7 @@ vp install
 
 ### 2. Start the Development Server
 
-Starts the local server with Hot Module Replacement (HMR) so changes appear instantly in your browser:
+Starts the local client-side dev server with Hot Module Replacement (HMR) so changes appear instantly in your browser:
 
 ```bash
 pnpm dev
@@ -92,7 +86,7 @@ vp fmt
 
 ### 5. Build for Production
 
-Compiles TypeScript and bundles your app into an optimized `dist/` folder ready for deployment:
+Compiles TypeScript and bundles your client-side app into a static `dist/` folder ready to deploy anywhere (Vercel, Netlify, Nginx, S3, etc.):
 
 ```bash
 pnpm build
@@ -114,39 +108,35 @@ vp preview
 
 ## 📁 Folder Structure Explained (For Junior Developers)
 
-Instead of dumping all components into one giant folder, this template groups code by **feature** (e.g., `users`, `products`, `auth`).
+This template uses a **regular, straightforward structure** where every file has one clear home based on its role:
 
 ```text
 src/
-├── app/                    # 🧠 The "Brain" of the app (global setup)
-│   ├── api.ts              # Base RTK Query setup (connects to your backend URL)
+├── app/                    # 🧠 App-wide setup (connects everything together)
+│   ├── api.ts              # Base RTK Query setup (connects to your backend API URL)
 │   ├── store.ts            # Combines all Redux slices and API reducers
 │   ├── hooks.ts            # Typed hooks (useAppDispatch, useAppSelector)
-│   ├── providers.tsx       # Wraps the app in Redux, MUI Theme, and Router
-│   └── router.tsx          # Maps URLs (like /users) to their pages
+│   ├── providers.tsx       # Wraps the app in Redux, MUI Theme, and BrowserRouter
+│   └── router.tsx          # Maps client-side URLs (like /users) to pages in src/pages/
 │
-├── features/               # 🧩 Where 90% of your daily coding happens
-│   └── users/              # Example feature folder (copy this pattern for new features!)
-│       ├── api/            # API calls specific to users (usersApi.ts)
-│       ├── components/     # UI & Formik forms used ONLY by users (UserForm.tsx, UsersTable.tsx)
-│       ├── pages/          # Full pages for routes (UsersPage.tsx)
-│       ├── schemas.ts      # Yup validation rules passed into Formik
-│       ├── usersSlice.ts   # Local client-side Redux state (only if needed)
-│       ├── types.ts        # TypeScript interfaces for a User
-│       └── index.ts        # Exports only what other folders are allowed to use
-│
-├── components/             # 🧱 Shared UI used by 2 or more features
+├── pages/                  # 📄 Full screens/routes (e.g., HomePage.tsx, UsersPage.tsx)
+├── components/             # 🧱 Reusable UI pieces (buttons, modals, tables, cards)
 │   ├── form/               # Reusable Formik-bound inputs (FormTextField, FormDatePicker)
 │   ├── DataTable.tsx       # Reusable table wrapper with project defaults
 │   └── ConfirmDialog.tsx   # Reusable "Are you sure?" popup modal
 │
-├── layouts/                # 🖼️ Page wrappers (e.g., Navbar + Sidebar in MainLayout)
-├── hooks/                  # 🪝 Custom React hooks shared across multiple features
-├── lib/                    # 🔧 Helper functions, date formatters (dayjs), utilities
-├── theme/                  # 🎨 MUI colors, fonts, and component style overrides
-├── types/                  # 📝 Global TypeScript types shared everywhere
+├── layouts/                # 🖼️ Page wrappers (e.g., Navbar + Sidebar in MainLayout.tsx)
+├── services/               # 🌐 API endpoints using RTK Query (e.g., usersApi.ts)
+├── store/                  # 📦 Redux slices for client-side state (e.g., authSlice.ts)
+├── schemas/                # ✅ Yup validation rules for Formik forms (e.g., userSchema.ts)
+├── hooks/                  # 🪝 Custom reusable React hooks (e.g., useDebounce.ts)
+├── lib/                    # 🔧 Helper functions, date setup (dayjs), and formatters
+├── theme/                  # 🎨 MUI colors, typography, and component style overrides
+├── types/                  # 📝 Shared TypeScript interfaces and types
 ├── assets/                 # 🖼️ Images, logos, and static icons
 ├── App.tsx                 # Welcome/landing component
-├── main.tsx                # Entry point that mounts React into index.html
+├── main.tsx                # Client entry point that mounts React into index.html
 └── index.css               # Global styles and Tailwind CSS import
 ```
+
+---
