@@ -106,7 +106,7 @@ vp preview
 
 ---
 
-## 📁 Folder Structure Explained (For Junior Developers)
+## 📁 Folder Structure Explained
 
 This template uses a **regular, straightforward structure** where every file has one clear home based on its role:
 
